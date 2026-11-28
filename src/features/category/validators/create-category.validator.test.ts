@@ -53,6 +53,32 @@ describe('validateCreateCategoryInput', () => {
         expect(result).toStrictEqual(ok(rest));
     });
 
+    it('normalizes an empty description to undefined', () => {
+        const result = validateCreateCategoryInput({
+            ...validInput,
+            description: '',
+        });
+        expect(result).toStrictEqual(
+            ok({
+                ...validInput,
+                description: undefined,
+            }),
+        );
+    });
+
+    it('normalizes a whitespace-only description to undefined', () => {
+        const result = validateCreateCategoryInput({
+            ...validInput,
+            description: '   ',
+        });
+        expect(result).toStrictEqual(
+            ok({
+                ...validInput,
+                description: undefined,
+            }),
+        );
+    });
+
     it('accepts values at the maximum allowed lengths', () => {
         const maxLengthInput: CreateCategoryInput = {
             name: 'A'.repeat(40),

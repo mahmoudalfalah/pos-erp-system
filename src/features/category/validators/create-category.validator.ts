@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { emptyToUndefined } from '@/utils/zod.util';
 import { fail, ok, Result } from '@/types/result.type';
 
 export const createCategorySchema = z.object({
@@ -8,11 +9,9 @@ export const createCategorySchema = z.object({
         .trim()
         .min(1, 'Category name is required')
         .max(40, 'Category name must be at most 40 characters long'),
-    description: z
-        .string()
-        .trim()
-        .max(255, 'Category description must be at most 255 characters long')
-        .optional(),
+    description: emptyToUndefined.pipe(
+        z.string().max(255, 'Category description must be at most 255 characters long').optional(),
+    ),
     slug: z
         .string()
         .trim()
