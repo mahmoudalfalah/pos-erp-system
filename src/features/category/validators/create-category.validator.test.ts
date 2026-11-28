@@ -1,8 +1,8 @@
 import { fail, ok } from '@/types/result.type';
 
-import { validateCreateCategoryInput } from './create-category.validator';
+import { validateCreateCategoryInput, type CreateCategoryInput } from './create-category.validator';
 
-const validInput = {
+const validInput: CreateCategoryInput = {
     name: 'Electronics',
     slug: 'electronics',
     description: 'All kinds of electronic items',
@@ -10,20 +10,36 @@ const validInput = {
 };
 
 describe('validateCreateCategoryInput', () => {
-    it('trims input and defaults isActive to true', () => {
+    it('accepts valid complete input', () => {
+        const result = validateCreateCategoryInput(validInput);
+        expect(result).toStrictEqual(ok(validInput));
+    });
+
+    it('trims whitespace from string fields', () => {
         const result = validateCreateCategoryInput({
+            ...validInput,
             name: '  Electronics  ',
             slug: '  electronics  ',
             description: '  All kinds of electronic items  ',
         });
-        expect(result).toEqual(ok(validInput));
+        expect(result).toStrictEqual(ok(validInput));
     });
+
+    it('defaults isActive to true when omitted', () => {
+        const result = validateCreateCategoryInput({
+            name: validInput.name,
+            slug: validInput.slug,
+            description: validInput.description,
+        });
+        expect(result).toStrictEqual(ok(validInput));
+    });
+
     it('preserves explicit isActive value', () => {
         const result = validateCreateCategoryInput({
             ...validInput,
             isActive: false,
         });
-        expect(result).toEqual(
+        expect(result).toStrictEqual(
             ok({
                 ...validInput,
                 isActive: false,
@@ -31,56 +47,94 @@ describe('validateCreateCategoryInput', () => {
         );
     });
 
+    it('accepts valid input when optional description is omitted', () => {
+        const { description: _description, ...rest } = validInput;
+        const result = validateCreateCategoryInput(rest);
+        expect(result).toStrictEqual(ok(rest));
+    });
+
+    it('accepts values at the maximum allowed lengths', () => {
+        const maxLengthInput: CreateCategoryInput = {
+            name: 'A'.repeat(40),
+            slug: 'a'.repeat(40),
+            description: 'A'.repeat(255),
+            isActive: true,
+        };
+
+        const result = validateCreateCategoryInput(maxLengthInput);
+        expect(result).toStrictEqual(ok(maxLengthInput));
+    });
+
     it.each([
         {
             case: 'an empty name',
             field: 'name',
             overrides: { name: '' },
-            message: 'Category name is required',
+            messages: ['Category name is required'],
+        },
+        {
+            case: 'a whitespace-only name',
+            field: 'name',
+            overrides: { name: '   ' },
+            messages: ['Category name is required'],
         },
         {
             case: 'a name longer than 40 characters',
-            overrides: { name: 'A'.repeat(41) },
             field: 'name',
-            message: 'Category name must be at most 40 characters long',
+            overrides: { name: 'A'.repeat(41) },
+            messages: ['Category name must be at most 40 characters long'],
+        },
+        {
+            case: 'an empty slug',
+            field: 'slug',
+            overrides: { slug: '' },
+            messages: [
+                'Category slug is required',
+                'Category slug must be URL-friendly (lowercase letters, numbers, and hyphens only)',
+            ],
+        },
+        {
+            case: 'a whitespace-only slug',
+            field: 'slug',
+            overrides: { slug: '   ' },
+            messages: [
+                'Category slug is required',
+                'Category slug must be URL-friendly (lowercase letters, numbers, and hyphens only)',
+            ],
+        },
+        {
+            case: 'a slug longer than 40 characters',
+            field: 'slug',
+            overrides: { slug: 'a'.repeat(41) },
+            messages: ['Category slug must be at most 40 characters long'],
         },
         {
             case: 'an invalid slug',
-            overrides: { slug: 'Invalid Slug!' },
             field: 'slug',
-            message:
+            overrides: { slug: 'Invalid Slug!' },
+            messages: [
                 'Category slug must be URL-friendly (lowercase letters, numbers, and hyphens only)',
+            ],
         },
         {
             case: 'a description longer than 255 characters',
-            overrides: { description: 'A'.repeat(256) },
             field: 'description',
-            message: 'Category description must be at most 255 characters long',
+            overrides: { description: 'A'.repeat(256) },
+            messages: ['Category description must be at most 255 characters long'],
         },
-    ])('rejects %case', ({ overrides, field, message }) => {
+    ])('rejects $case', ({ overrides, field, messages }) => {
         const result = validateCreateCategoryInput({
             ...validInput,
             ...overrides,
         });
-        expect(result).toEqual(
+        expect(result).toStrictEqual(
             fail({
                 code: 'VALIDATION',
                 message: 'Invalid input data',
                 fields: {
-                    [field]: [message],
+                    [field]: messages,
                 },
             }),
         );
-    });
-
-    it('accepts values at the maximum allowed lengths', () => {
-        const input = {
-            ...validInput,
-            name: 'A'.repeat(40),
-            description: 'A'.repeat(200),
-        };
-
-        const result = validateCreateCategoryInput(input);
-        expect(result).toEqual(ok(input));
     });
 });
