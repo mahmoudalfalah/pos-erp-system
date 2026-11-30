@@ -5,6 +5,9 @@ import { createCategory } from './create-category.service';
 
 vi.mock('server-only', () => ({}));
 
+const createdAt = new Date('2026-01-01T00:00:00.000Z');
+const updatedAt = new Date('2026-01-02T00:00:00.000Z');
+
 describe('Category Service: createCategory', () => {
     it('should successfully create a category and return an ok result', async () => {
         const input = {
@@ -20,8 +23,8 @@ describe('Category Service: createCategory', () => {
             slug: input.slug,
             description: input.description,
             isActive: input.isActive,
-            createdAt: new Date(),
-            updatedAt: new Date(),
+            createdAt,
+            updatedAt,
             deletedAt: null,
         };
 

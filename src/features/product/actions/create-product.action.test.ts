@@ -58,7 +58,8 @@ const createProductInput: CreateProductInput = {
     brandId: 'apple',
 };
 
-const now = new Date();
+const createdAt = new Date('2026-01-01T00:00:00.000Z');
+const updatedAt = new Date('2026-01-02T00:00:00.000Z');
 
 const domainProduct: Product = {
     id: 'macbook-pro-16-id',
@@ -73,8 +74,8 @@ const domainProduct: Product = {
     isActive: true,
     categoryId: 'computers',
     brandId: 'apple',
-    createdAt: now,
-    updatedAt: now,
+    createdAt,
+    updatedAt,
 };
 
 const AUTHORIZED_ROLES: readonly Role[] = [Role.ADMIN, Role.MANAGER];

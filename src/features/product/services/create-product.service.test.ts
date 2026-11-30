@@ -8,6 +8,9 @@ import { createProduct } from './create-product.service';
 
 vi.mock('server-only', () => ({}));
 
+const createdAt = new Date('2026-01-01T00:00:00.000Z');
+const updatedAt = new Date('2026-01-02T00:00:00.000Z');
+
 const prismaRawProduct: Product = {
     id: 'macbook-pro-16-id',
     name: 'macbook pro 16',
@@ -21,8 +24,8 @@ const prismaRawProduct: Product = {
     isActive: true,
     categoryId: 'computers',
     brandId: 'apple',
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt,
+    updatedAt,
     deletedAt: null,
 };
 

@@ -46,7 +46,8 @@ const authorizedUser = {
 
 const CATEGORY_ID = '22';
 
-const now = new Date();
+const createdAt = new Date('2026-01-01T00:00:00.000Z');
+const updatedAt = new Date('2026-01-02T00:00:00.000Z');
 
 const updateCategoryInput: UpdateCategoryInput = {
     name: 'Electronics',
@@ -61,8 +62,8 @@ const domainCategory: Category = {
     slug: 'electronics',
     description: 'All kinds of electronic items',
     isActive: true,
-    createdAt: now,
-    updatedAt: now,
+    createdAt,
+    updatedAt,
 };
 
 describe('updateCategoryAction', () => {

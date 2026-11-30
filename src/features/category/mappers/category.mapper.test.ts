@@ -6,8 +6,8 @@ import type { CreateCategoryInput } from '../validators/create-category.validato
 import type { UpdateCategoryInput } from '../validators/update-category.validator';
 import { CategoryMapper } from './category.mapper';
 
-const createdAt = new Date();
-const updatedAt = new Date();
+const createdAt = new Date('2026-01-01T00:00:00.000Z');
+const updatedAt = new Date('2026-01-02T00:00:00.000Z');
 
 const rawCategory: PrismaCategory = {
     id: 'category-id',

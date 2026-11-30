@@ -5,8 +5,8 @@ import type { Product } from '../types/product.type';
 import type { CreateProductInput } from '../validators/create-product.validator';
 import { ProductMapper } from './product.mapper';
 
-const createdAt = new Date();
-const updatedAt = new Date();
+const createdAt = new Date('2026-01-01T00:00:00.000Z');
+const updatedAt = new Date('2026-01-02T00:00:00.000Z');
 
 const rawProduct: PrismaProduct = {
     id: 'macbooks',
