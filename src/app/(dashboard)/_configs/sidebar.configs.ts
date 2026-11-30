@@ -1,5 +1,6 @@
 import {
     ArrowDownToLine,
+    Award,
     BarChart4,
     LayoutDashboard,
     Package,
@@ -34,9 +35,15 @@ export const SIDEBAR_CONFIGS: DashboardSidebarConfigs = {
                     roles: [Role.ADMIN, Role.MANAGER],
                 },
                 {
-                    title: 'Categories & Brands',
+                    title: 'Categories',
                     url: '/dashboard/categories',
                     icon: Tags,
+                    roles: [Role.ADMIN, Role.MANAGER],
+                },
+                {
+                    title: 'Brands',
+                    url: '/dashboard/brands',
+                    icon: Award,
                     roles: [Role.ADMIN, Role.MANAGER],
                 },
                 {
