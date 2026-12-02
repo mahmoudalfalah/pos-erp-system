@@ -6,9 +6,9 @@ import { toast } from 'sonner';
 import { createCategoryAction } from '../actions/create-category.action';
 import { CATEGORY_FORM_DEFAULT_VALUES } from '../configs/category-defaults.configs';
 import {
-    CreateCategoryInput,
     createCategorySchema,
     type CreateCategoryFormInput,
+    type CreateCategoryInput,
 } from '../validators/create-category.validator';
 
 export const useCreateCategoryDialog = () => {
