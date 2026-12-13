@@ -7,14 +7,14 @@ import { createBrandAction } from '../actions/create-brand.action';
 import { BRAND_FORM_DEFAULT_VALUES } from '../configs/brand-defaults.configs';
 import {
     createBrandSchema,
-    type CreateBrandFormInput,
     type CreateBrandInput,
+    type CreateBrandRawInput,
 } from '../validators/create-brand.validator';
 
 export const useCreateBrandDialog = (onCreated?: () => void) => {
     const [open, setOpen] = useState(false);
 
-    const form = useForm<CreateBrandFormInput, unknown, CreateBrandInput>({
+    const form = useForm<CreateBrandRawInput, unknown, CreateBrandInput>({
         resolver: zodResolver(createBrandSchema),
         mode: 'onTouched',
         defaultValues: BRAND_FORM_DEFAULT_VALUES,
