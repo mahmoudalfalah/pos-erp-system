@@ -8,8 +8,8 @@ import { createBrand } from '../services/create-brand.service';
 import type { Brand } from '../types/brand.type';
 import {
     validateCreateBrandInput,
-    type CreateBrandFormInput,
     type CreateBrandInput,
+    type CreateBrandRawInput,
 } from '../validators/create-brand.validator';
 import { createBrandAction } from './create-brand.action';
 
@@ -34,7 +34,7 @@ const mockCreateBrand = vi.mocked(createBrand);
 const createdAt = new Date('2026-01-01T00:00:00.000Z');
 const updatedAt = new Date('2026-01-02T00:00:00.000Z');
 
-const createBrandFormInput: CreateBrandFormInput = {
+const createBrandRawInput: CreateBrandRawInput = {
     name: 'Apple',
     slug: 'apple',
     description: 'Consumer electronics brand',
@@ -85,11 +85,11 @@ describe('createBrandAction', () => {
         mockValidateCreateBrandInput.mockReturnValueOnce(ok(createBrandInput));
         mockCreateBrand.mockResolvedValueOnce(ok(domainBrand));
 
-        const result = await createBrandAction(createBrandFormInput);
+        const result = await createBrandAction(createBrandRawInput);
 
         expect(result).toStrictEqual(ok(dtoBrand));
         expect(mockAuthorizeAction).toHaveBeenCalledWith(AUTHORIZED_ROLES);
-        expect(mockValidateCreateBrandInput).toHaveBeenCalledWith(createBrandFormInput);
+        expect(mockValidateCreateBrandInput).toHaveBeenCalledWith(createBrandRawInput);
         expect(mockCreateBrand).toHaveBeenCalledWith(createBrandInput);
     });
 
@@ -101,7 +101,7 @@ describe('createBrandAction', () => {
 
         mockAuthorizeAction.mockResolvedValueOnce(authorizationFailure);
 
-        const result = await createBrandAction(createBrandFormInput);
+        const result = await createBrandAction(createBrandRawInput);
 
         expect(result).toStrictEqual(authorizationFailure);
         expect(mockAuthorizeAction).toHaveBeenCalledWith(AUTHORIZED_ROLES);
@@ -122,11 +122,11 @@ describe('createBrandAction', () => {
 
         mockValidateCreateBrandInput.mockReturnValueOnce(validationFailure);
 
-        const result = await createBrandAction(createBrandFormInput);
+        const result = await createBrandAction(createBrandRawInput);
 
         expect(result).toStrictEqual(validationFailure);
         expect(mockAuthorizeAction).toHaveBeenCalledWith(AUTHORIZED_ROLES);
-        expect(mockValidateCreateBrandInput).toHaveBeenCalledWith(createBrandFormInput);
+        expect(mockValidateCreateBrandInput).toHaveBeenCalledWith(createBrandRawInput);
         expect(mockCreateBrand).not.toHaveBeenCalled();
     });
 
@@ -140,11 +140,11 @@ describe('createBrandAction', () => {
         });
         mockCreateBrand.mockResolvedValueOnce(serviceError);
 
-        const result = await createBrandAction(createBrandFormInput);
+        const result = await createBrandAction(createBrandRawInput);
 
         expect(result).toStrictEqual(serviceError);
         expect(mockAuthorizeAction).toHaveBeenCalledWith(AUTHORIZED_ROLES);
-        expect(mockValidateCreateBrandInput).toHaveBeenCalledWith(createBrandFormInput);
+        expect(mockValidateCreateBrandInput).toHaveBeenCalledWith(createBrandRawInput);
         expect(mockCreateBrand).toHaveBeenCalledWith(createBrandInput);
     });
 
@@ -156,7 +156,7 @@ describe('createBrandAction', () => {
         const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
         try {
-            const result = await createBrandAction(createBrandFormInput);
+            const result = await createBrandAction(createBrandRawInput);
 
             expect(result).toStrictEqual(
                 fail({
@@ -165,7 +165,7 @@ describe('createBrandAction', () => {
                 }),
             );
             expect(mockAuthorizeAction).toHaveBeenCalledWith(AUTHORIZED_ROLES);
-            expect(mockValidateCreateBrandInput).toHaveBeenCalledWith(createBrandFormInput);
+            expect(mockValidateCreateBrandInput).toHaveBeenCalledWith(createBrandRawInput);
             expect(mockCreateBrand).toHaveBeenCalledWith(createBrandInput);
         } finally {
             consoleErrorSpy.mockRestore();

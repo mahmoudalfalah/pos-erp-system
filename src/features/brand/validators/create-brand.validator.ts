@@ -29,7 +29,7 @@ export const createBrandSchema = z.object({
 });
 
 export type CreateBrandInput = z.output<typeof createBrandSchema>;
-export type CreateBrandFormInput = z.input<typeof createBrandSchema>;
+export type CreateBrandRawInput = z.input<typeof createBrandSchema>;
 
 export const validateCreateBrandInput = (data: unknown): Result<CreateBrandInput> => {
     const result = createBrandSchema.safeParse(data);

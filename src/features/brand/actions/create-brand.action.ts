@@ -9,10 +9,10 @@ import { BrandMapper } from '../mappers/brand.mapper';
 import { createBrand } from '../services/create-brand.service';
 import {
     validateCreateBrandInput,
-    type CreateBrandFormInput,
+    type CreateBrandRawInput,
 } from '../validators/create-brand.validator';
 
-export const createBrandAction = async (data: CreateBrandFormInput): Promise<Result<BrandDto>> => {
+export const createBrandAction = async (data: CreateBrandRawInput): Promise<Result<BrandDto>> => {
     const isAuthorized = await authorizeAction([Role.ADMIN, Role.MANAGER]);
 
     if (!isAuthorized.success) {
