@@ -26,7 +26,7 @@ export const updateCategorySchema = z.object({
 });
 
 export type UpdateCategoryInput = z.output<typeof updateCategorySchema>;
-export type UpdateCategoryFormInput = z.input<typeof updateCategorySchema>;
+export type UpdateCategoryRawInput = z.input<typeof updateCategorySchema>;
 
 export const validateUpdateCategoryInput = (data: unknown): Result<UpdateCategoryInput> => {
     const result = updateCategorySchema.safeParse(data);

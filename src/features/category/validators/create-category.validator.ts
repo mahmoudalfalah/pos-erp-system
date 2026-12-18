@@ -25,7 +25,7 @@ export const createCategorySchema = z.object({
 });
 
 export type CreateCategoryInput = z.output<typeof createCategorySchema>;
-export type CreateCategoryFormInput = z.input<typeof createCategorySchema>;
+export type CreateCategoryRawInput = z.input<typeof createCategorySchema>;
 
 export const validateCreateCategoryInput = (data: unknown): Result<CreateCategoryInput> => {
     const result = createCategorySchema.safeParse(data);

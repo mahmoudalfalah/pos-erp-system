@@ -7,14 +7,14 @@ import { createCategoryAction } from '../actions/create-category.action';
 import { CATEGORY_FORM_DEFAULT_VALUES } from '../configs/category-defaults.configs';
 import {
     createCategorySchema,
-    type CreateCategoryFormInput,
     type CreateCategoryInput,
+    type CreateCategoryRawInput,
 } from '../validators/create-category.validator';
 
 export const useCreateCategoryDialog = () => {
     const [open, setOpen] = useState(false);
 
-    const form = useForm<CreateCategoryFormInput, unknown, CreateCategoryInput>({
+    const form = useForm<CreateCategoryRawInput, unknown, CreateCategoryInput>({
         resolver: zodResolver(createCategorySchema),
         mode: 'onTouched',
         defaultValues: CATEGORY_FORM_DEFAULT_VALUES,

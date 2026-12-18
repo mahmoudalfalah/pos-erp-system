@@ -9,15 +9,15 @@ import { CATEGORY_FORM_DEFAULT_VALUES } from '../configs/category-defaults.confi
 import type { CategoryDto } from '../dtos/category.dto';
 import {
     updateCategorySchema,
-    type UpdateCategoryFormInput,
     type UpdateCategoryInput,
+    type UpdateCategoryRawInput,
 } from '../validators/update-category.validator';
 
 export function useUpdateCategoryDialog(
     categoryToUpdate: CategoryDto | null,
     handleSelectForUpdate: (category: CategoryDto | null) => void,
 ) {
-    const form = useForm<UpdateCategoryFormInput, unknown, UpdateCategoryInput>({
+    const form = useForm<UpdateCategoryRawInput, unknown, UpdateCategoryInput>({
         resolver: zodResolver(updateCategorySchema),
         mode: 'onTouched',
         values: categoryToUpdate ?? CATEGORY_FORM_DEFAULT_VALUES,
