@@ -2,7 +2,7 @@
 
 import { isRedirectError } from 'next/dist/client/components/redirect-error';
 
-import { credentialsSchema } from '@/features/auth/validators/auth.validator';
+import { credentialsSchema } from '../validators/auth.validator';
 import { signIn } from '@/auth';
 
 import type { LoginActionState } from '../types/auth.types';
