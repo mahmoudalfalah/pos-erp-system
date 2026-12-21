@@ -2,10 +2,10 @@
 
 import { isRedirectError } from 'next/dist/client/components/redirect-error';
 
-import { credentialsSchema } from '@/validators/auth.validator';
 import { signIn } from '@/auth';
 
 import type { LoginActionState } from '../types/auth.types';
+import { credentialsSchema } from '../validators/auth.validator';
 
 export const loginAction = async (
     _prev: LoginActionState,
