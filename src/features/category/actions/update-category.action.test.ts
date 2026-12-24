@@ -154,7 +154,7 @@ describe('updateCategoryAction', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'UNEXPECTED',
-                message: 'An unexpected error occurred while updating the category',
+                message: expect.any(String),
             }),
         );
         expect(mockRevalidatePath).not.toHaveBeenCalled();

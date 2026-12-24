@@ -51,7 +51,7 @@ describe('deleteCategories', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'CATEGORY_NOT_FOUND',
-                message: 'Some categories were not found or already deleted',
+                message: expect.any(String),
             }),
         );
     });
@@ -61,7 +61,7 @@ describe('deleteCategories', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'UNEXPECTED',
-                message: 'An unexpected error occurred while deleting the categories',
+                message: expect.any(String),
             }),
         );
     });

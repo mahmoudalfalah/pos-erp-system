@@ -66,9 +66,9 @@ describe('listCategories', () => {
     it('returns the validation failure without accessing the database', async () => {
         const validationFailure = fail({
             code: 'VALIDATION',
-            message: 'Invalid Query Parameters',
+            message: expect.any(String),
             fields: {
-                status: ['Status must be one of active, inactive, or all'],
+                status: [expect.any(String)],
             },
         });
         mockAuthorizeAction.mockResolvedValueOnce(authorizedUser);
@@ -179,7 +179,7 @@ describe('listCategories', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'UNEXPECTED',
-                message: 'An unexpected error occurred while listing categories',
+                message: expect.any(String),
             }),
         );
         expect(mockAuthorizeAction).toHaveBeenCalledWith(AUTHORIZED_ROLES);

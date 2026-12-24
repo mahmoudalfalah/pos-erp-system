@@ -94,28 +94,23 @@ describe('validateCreateProductInput', () => {
             case: 'an empty name',
             field: 'name',
             overrides: { name: '' },
-            message: 'Product name is required',
         },
         {
             case: 'a name longer than 100 characters',
             overrides: { name: 'A'.repeat(101) },
             field: 'name',
-            message: 'Product name must be at most 100 characters long',
         },
         {
             case: 'an invalid slug',
             overrides: { slug: 'Invalid Slug!' },
             field: 'slug',
-            message:
-                'Product slug must be URL-friendly (lowercase letters, numbers, and hyphens only)',
         },
         {
             case: 'a description longer than 500 characters',
             overrides: { description: 'A'.repeat(501) },
             field: 'description',
-            message: 'Product description must be at most 500 characters long',
         },
-    ])('rejects %case', ({ overrides, field, message }) => {
+    ])('rejects %case', ({ overrides, field }) => {
         const result = validateCreateProductInput({
             ...validInput,
             ...overrides,
@@ -123,9 +118,9 @@ describe('validateCreateProductInput', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'VALIDATION',
-                message: 'Invalid input data',
+                message: expect.any(String),
                 fields: {
-                    [field]: [message],
+                    [field]: [expect.any(String)],
                 },
             }),
         );

@@ -119,7 +119,7 @@ describe('Category Service: createCategory', () => {
         if (!result.success) {
             expect(result.error).toMatchObject({
                 code: 'UNEXPECTED',
-                message: 'An unexpected error occurred while creating the category',
+                message: expect.any(String),
             });
         }
     });

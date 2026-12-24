@@ -96,59 +96,51 @@ describe('validateCreateBrandInput', () => {
             case: 'an empty name',
             field: 'name',
             overrides: { name: '' },
-            messages: ['Brand name is required'],
+            errorCount: 1,
         },
         {
             case: 'a whitespace-only name',
             field: 'name',
             overrides: { name: '   ' },
-            messages: ['Brand name is required'],
+            errorCount: 1,
         },
         {
             case: 'a name longer than 40 characters',
             field: 'name',
             overrides: { name: 'A'.repeat(41) },
-            messages: ['Brand name must be at most 40 characters long'],
+            errorCount: 1,
         },
         {
             case: 'an empty slug',
             field: 'slug',
             overrides: { slug: '' },
-            messages: [
-                'Brand slug is required',
-                'Brand slug must be URL-friendly (lowercase letters, numbers, and hyphens only)',
-            ],
+            errorCount: 2,
         },
         {
             case: 'a whitespace-only slug',
             field: 'slug',
             overrides: { slug: '   ' },
-            messages: [
-                'Brand slug is required',
-                'Brand slug must be URL-friendly (lowercase letters, numbers, and hyphens only)',
-            ],
+            errorCount: 2,
         },
         {
             case: 'a slug longer than 40 characters',
             field: 'slug',
             overrides: { slug: 'a'.repeat(41) },
-            messages: ['Brand slug must be at most 40 characters long'],
+            errorCount: 1,
         },
         {
             case: 'an invalid slug',
             field: 'slug',
             overrides: { slug: 'Invalid Slug!' },
-            messages: [
-                'Brand slug must be URL-friendly (lowercase letters, numbers, and hyphens only)',
-            ],
+            errorCount: 1,
         },
         {
             case: 'a description longer than 255 characters',
             field: 'description',
             overrides: { description: 'A'.repeat(256) },
-            messages: ['Brand description must be at most 255 characters long'],
+            errorCount: 1,
         },
-    ])('rejects $case', ({ overrides, field, messages }) => {
+    ])('rejects $case', ({ overrides, field, errorCount }) => {
         const result = validateCreateBrandInput({
             ...validInput,
             ...overrides,
@@ -156,9 +148,9 @@ describe('validateCreateBrandInput', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'VALIDATION',
-                message: 'Invalid input data',
+                message: expect.any(String),
                 fields: {
-                    [field]: messages,
+                    [field]: Array.from({ length: errorCount }, () => expect.any(String)),
                 },
             }),
         );

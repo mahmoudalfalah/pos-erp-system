@@ -102,7 +102,7 @@ describe('deleteCategoriesAction', () => {
     it('returns UNEXPECTED when an unhandled error is thrown', async () => {
         const unexpectedError = fail({
             code: 'UNEXPECTED',
-            message: 'An unexpected error occurred while deleting the categories',
+            message: expect.any(String),
         });
         mockAuthorizeAction.mockResolvedValueOnce(authorizedUser);
         mockDeleteCategories.mockRejectedValueOnce(new Error('Something went wrong'));

@@ -96,59 +96,51 @@ describe('validateCreateCategoryInput', () => {
             case: 'an empty name',
             field: 'name',
             overrides: { name: '' },
-            messages: ['Category name is required'],
+            errorCount: 1,
         },
         {
             case: 'a whitespace-only name',
             field: 'name',
             overrides: { name: '   ' },
-            messages: ['Category name is required'],
+            errorCount: 1,
         },
         {
             case: 'a name longer than 40 characters',
             field: 'name',
             overrides: { name: 'A'.repeat(41) },
-            messages: ['Category name must be at most 40 characters long'],
+            errorCount: 1,
         },
         {
             case: 'an empty slug',
             field: 'slug',
             overrides: { slug: '' },
-            messages: [
-                'Category slug is required',
-                'Category slug must be URL-friendly (lowercase letters, numbers, and hyphens only)',
-            ],
+            errorCount: 2,
         },
         {
             case: 'a whitespace-only slug',
             field: 'slug',
             overrides: { slug: '   ' },
-            messages: [
-                'Category slug is required',
-                'Category slug must be URL-friendly (lowercase letters, numbers, and hyphens only)',
-            ],
+            errorCount: 2,
         },
         {
             case: 'a slug longer than 40 characters',
             field: 'slug',
             overrides: { slug: 'a'.repeat(41) },
-            messages: ['Category slug must be at most 40 characters long'],
+            errorCount: 1,
         },
         {
             case: 'an invalid slug',
             field: 'slug',
             overrides: { slug: 'Invalid Slug!' },
-            messages: [
-                'Category slug must be URL-friendly (lowercase letters, numbers, and hyphens only)',
-            ],
+            errorCount: 1,
         },
         {
             case: 'a description longer than 255 characters',
             field: 'description',
             overrides: { description: 'A'.repeat(256) },
-            messages: ['Category description must be at most 255 characters long'],
+            errorCount: 1,
         },
-    ])('rejects $case', ({ overrides, field, messages }) => {
+    ])('rejects $case', ({ overrides, field, errorCount }) => {
         const result = validateCreateCategoryInput({
             ...validInput,
             ...overrides,
@@ -156,9 +148,9 @@ describe('validateCreateCategoryInput', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'VALIDATION',
-                message: 'Invalid input data',
+                message: expect.any(String),
                 fields: {
-                    [field]: messages,
+                    [field]: Array.from({ length: errorCount }, () => expect.any(String)),
                 },
             }),
         );

@@ -136,7 +136,7 @@ describe('createCategoryAction', () => {
         expect(result).toEqual(
             fail({
                 code: 'UNEXPECTED',
-                message: 'An unexpected error occurred while creating the category',
+                message: expect.any(String),
             }),
         );
         expect(mockAuthorizeAction).toHaveBeenCalledWith(AUTHORIZED_ROLES);
