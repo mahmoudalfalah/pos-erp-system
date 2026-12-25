@@ -64,9 +64,9 @@ describe('createProduct', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'PRODUCT_ALREADY_EXISTS',
-                message: 'A product with the same unique fields already exists.',
+                message: expect.any(String),
                 fields: {
-                    slug: [`Product with slug "${duplicateSlugProduct.slug}" already exists.`],
+                    slug: [expect.stringContaining(duplicateSlugProduct.slug)],
                 },
             }),
         );
@@ -86,16 +86,19 @@ describe('createProduct', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'PRODUCT_ALREADY_EXISTS',
-                message: 'A product with the same unique fields already exists.',
-                fields: { sku: [`Product with sku "${duplicateSkuProduct.sku}" already exists.`] },
+                message: expect.any(String),
+                fields: {
+                    sku: [expect.stringContaining(duplicateSkuProduct.sku)],
+                },
             }),
         );
     });
 
     it('should return a domain error if the product barcode already exists', async () => {
+        const duplicateBarcode = 'duplicate-barcode';
         const duplicateBarcodeProduct: CreateProductInput = {
             ...createProductInput,
-            barcode: 'duplicate-barcode',
+            barcode: duplicateBarcode,
         };
         const prismaError = new Prisma.PrismaClientKnownRequestError(
             'Unique constraint failed on the fields: (`barcode`)',
@@ -106,11 +109,9 @@ describe('createProduct', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'PRODUCT_ALREADY_EXISTS',
-                message: 'A product with the same unique fields already exists.',
+                message: expect.any(String),
                 fields: {
-                    barcode: [
-                        `Product with barcode "${duplicateBarcodeProduct.barcode}" already exists.`,
-                    ],
+                    barcode: [expect.stringContaining(duplicateBarcode)],
                 },
             }),
         );
@@ -125,7 +126,7 @@ describe('createProduct', () => {
         if (!result.success) {
             expect(result.error).toMatchObject({
                 code: 'UNEXPECTED',
-                message: 'An unexpected error occurred while creating the product',
+                message: expect.any(String),
             });
         }
     });

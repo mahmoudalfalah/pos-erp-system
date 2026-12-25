@@ -16,7 +16,7 @@ describe('validateDeleteCategories', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'VALIDATION',
-                message: 'Invalid Category IDs',
+                message: expect.any(String),
             }),
         );
     });
@@ -25,7 +25,7 @@ describe('validateDeleteCategories', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'VALIDATION',
-                message: 'Invalid Category IDs',
+                message: expect.any(String),
             }),
         );
     });

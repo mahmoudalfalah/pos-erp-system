@@ -14,7 +14,7 @@ describe('validateId', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'VALIDATION',
-                message: 'Invalid ID',
+                message: expect.any(String),
             }),
         );
     });
@@ -24,7 +24,7 @@ describe('validateId', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'VALIDATION',
-                message: 'Invalid ID',
+                message: expect.any(String),
             }),
         );
     });

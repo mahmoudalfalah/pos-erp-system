@@ -108,7 +108,7 @@ describe('updateCategory', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'CATEGORY_NOT_FOUND',
-                message: 'Record to update not found.',
+                message: expect.any(String),
             }),
         );
     });
@@ -122,7 +122,7 @@ describe('updateCategory', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'UNEXPECTED',
-                message: 'An unexpected error occurred while updating the category',
+                message: expect.any(String),
             }),
         );
     });

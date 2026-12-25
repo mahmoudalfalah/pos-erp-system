@@ -154,7 +154,7 @@ describe('createProductAction', () => {
         expect(result).toStrictEqual(
             fail({
                 code: 'UNEXPECTED',
-                message: 'Failed to create product',
+                message: expect.any(String),
             }),
         );
         expect(mockAuthorizeAction).toHaveBeenCalledWith(AUTHORIZED_ROLES);

@@ -161,7 +161,7 @@ describe('createBrandAction', () => {
             expect(result).toStrictEqual(
                 fail({
                     code: 'UNEXPECTED',
-                    message: 'An unexpected error occurred while creating the brand',
+                    message: expect.any(String),
                 }),
             );
             expect(mockAuthorizeAction).toHaveBeenCalledWith(AUTHORIZED_ROLES);

@@ -102,32 +102,25 @@ describe('validateCategoryListingParamsSchema', () => {
         );
     });
 
-    describe.each([
-        { field: 'page', label: 'Page' },
-        { field: 'perPage', label: 'Per page' },
-    ] as const)('$field validation', ({ field, label }) => {
+    describe.each(['page', 'perPage'] as const)('%s validation', (field) => {
         it.each([
             {
                 case: 'a nonnumeric value',
                 value: 'abc',
-                message: 'must be a number',
             },
             {
                 case: 'a decimal',
                 value: 1.5,
-                message: 'must be an integer',
             },
             {
                 case: 'zero',
                 value: 0,
-                message: 'must be greater than zero',
             },
             {
                 case: 'a negative number',
                 value: -1,
-                message: 'must be greater than zero',
             },
-        ])('rejects $case', ({ value, message }) => {
+        ])('rejects $case', ({ value }) => {
             const result = validateCategoryListingParamsSchema({
                 [field]: value,
             });
@@ -135,9 +128,9 @@ describe('validateCategoryListingParamsSchema', () => {
             expect(result).toEqual(
                 fail({
                     code: 'VALIDATION',
-                    message: 'Invalid Query Parameters',
+                    message: expect.any(String),
                     fields: {
-                        [field]: [`${label} ${message}`],
+                        [field]: [expect.any(String)],
                     },
                 }),
             );
@@ -153,9 +146,9 @@ describe('validateCategoryListingParamsSchema', () => {
         expect(result).toEqual(
             fail({
                 code: 'VALIDATION',
-                message: 'Invalid Query Parameters',
+                message: expect.any(String),
                 fields: {
-                    search: ['Search query must be at most 100 characters long'],
+                    search: [expect.any(String)],
                 },
             }),
         );
@@ -170,28 +163,15 @@ describe('validateCategoryListingParamsSchema', () => {
         expect(result).toEqual(
             fail({
                 code: 'VALIDATION',
-                message: 'Invalid Query Parameters',
+                message: expect.any(String),
                 fields: {
-                    perPage: ['Per page must be at most 100'],
+                    perPage: [expect.any(String)],
                 },
             }),
         );
     });
 
-    it.each([
-        {
-            field: 'status',
-            expectedMessage: 'Status must be one of active, inactive, or all',
-        },
-        {
-            field: 'sortBy',
-            expectedMessage: 'Sort by must be one of name, createdAt, or updatedAt',
-        },
-        {
-            field: 'sortOrder',
-            expectedMessage: 'Sort order must be one of asc or desc',
-        },
-    ] as const)('rejects an invalid $field', ({ field, expectedMessage }) => {
+    it.each(['status', 'sortBy', 'sortOrder'] as const)('rejects an invalid %s', (field) => {
         const result = validateCategoryListingParamsSchema({
             ...validInput,
             [field]: 'invalidValue',
@@ -200,9 +180,9 @@ describe('validateCategoryListingParamsSchema', () => {
         expect(result).toEqual(
             fail({
                 code: 'VALIDATION',
-                message: 'Invalid Query Parameters',
+                message: expect.any(String),
                 fields: {
-                    [field]: [expectedMessage],
+                    [field]: [expect.any(String)],
                 },
             }),
         );

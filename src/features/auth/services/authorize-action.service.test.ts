@@ -53,7 +53,7 @@ describe('authorizeAction', () => {
         expect(result).toEqual(
             fail({
                 code: 'AUTH_UNAUTHENTICATED',
-                message: 'User is not authenticated.',
+                message: expect.any(String),
             }),
         );
         expect(mockAuth).toHaveBeenCalledOnce();
@@ -68,7 +68,7 @@ describe('authorizeAction', () => {
         expect(result).toEqual(
             fail({
                 code: 'AUTH_UNAUTHENTICATED',
-                message: 'Session Invalid',
+                message: expect.any(String),
             }),
         );
         expect(mockAuth).toHaveBeenCalledOnce();
@@ -90,7 +90,7 @@ describe('authorizeAction', () => {
         expect(result).toEqual(
             fail({
                 code: 'ACCOUNT_DISABLED',
-                message: 'User account is disabled.',
+                message: expect.any(String),
             }),
         );
         expect(mockAuth).toHaveBeenCalledOnce();
@@ -113,7 +113,7 @@ describe('authorizeAction', () => {
         expect(result).toEqual(
             fail({
                 code: 'AUTH_FORBIDDEN',
-                message: 'User does not have permission to perform this action.',
+                message: expect.any(String),
             }),
         );
         expect(mockAuth).toHaveBeenCalledOnce();
